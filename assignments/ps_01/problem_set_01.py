@@ -24,23 +24,23 @@ print(madras_masala)
 # PROBLEM 02
 print("\nPROBLEM 02")
 
-hopcat_all_lower = str.lower(hopcat)
+hopcat_all_lower = hopcat.lower()
 print(f"all_lower: {hopcat_all_lower}")
 
-jerk_pit_all_upper = str.upper(jerk_pit)
+jerk_pit_all_upper = jerk_pit.upper()
 print(f"all_upper: {jerk_pit_all_upper}")
 
-madras_masala_count_m = str.count(str.lower(madras_masala), "m")
+madras_masala_count_m = madras_masala.count("m")
 print(f"number of letter m: {madras_masala_count_m}")
 
-has_diner = str.endswith(fleetwood_diner, "Diner")
+has_diner = fleetwood_diner.endswith("Diner")
 print(has_diner)
 
-starts_seoul = str.startswith(hola_seoul, "Seoul")
+starts_seoul = hola_seoul.startswith("Seoul")
 print(starts_seoul)
 
 comment = "Great Jamaican food&drinks"
-updated_comment = str.replace(comment, "&", " and ")
+updated_comment = comment.replace("&", " and ")
 print(f"updated comment: {updated_comment}")
 
 # PROBLEM 03
@@ -71,27 +71,14 @@ print(f"number of restaurants: {num_restaurants}")
 
 # PROBLEM 04
 print("\nPROBLEM 04")
-plain_cheese_pizza = 18.99
-garlic_knots = 6.99
-soda = 7.00
-oreo_cookie_shake = 10.49
-white_pizza = 22.25
-mozzarella_sticks = 17.99
 
-total_price = (
-    4 * plain_cheese_pizza
-    + 5 * garlic_knots
-    + 2 * soda
-    + 5 * oreo_cookie_shake
-    + 1 * white_pizza
-    + 2 * mozzarella_sticks
-)
+total_price = 4 * 18.99 + 5 * 6.99 + 2 * 7.00 + 5 * 10.49 + 1 * 22.25 + 2 * 17.99
 print(f"total price: {total_price}")
 
 total_bill = total_price * 1.21  # including 15% tip and 6% tax
-print(f"total bill: {total_bill:.2f}")
+print(f"total bill: {total_bill}")
 
-each_pay = total_bill / 6
+each_pay = total_bill / 7
 
 print(f"each person pays: {each_pay}")
 
@@ -103,35 +90,22 @@ print(f"Someone said '{updated_comment}' on Yelp for the restaurant {jerk_pit_al
 # PROBLEM 06
 print("\nPROBLEM 06")
 
-jerk_pot = 120
-coconut_shrimp = 95
-jerk_wings = 80
-caesar_salad = 45
-jerk_tofu = 60
-oxtail = 30
-
-total_orders = jerk_pot + coconut_shrimp + jerk_wings + caesar_salad + jerk_tofu + oxtail
+total_orders = 120 + 95 + 80 + 45 + 60 + 30
 
 
 def calc_pct(dish_count, total):
     return round((dish_count / total) * 100, 2)
 
 
-jerk_pot_pct = calc_pct(jerk_pot, total_orders)
-coconut_shrimp_pct = calc_pct(coconut_shrimp, total_orders)
-jerk_wings_pct = calc_pct(jerk_wings, total_orders)
-caesar_salad_pct = calc_pct(caesar_salad, total_orders)
-jerk_tofu_pct = calc_pct(jerk_tofu, total_orders)
-oxtail_pct = calc_pct(oxtail, total_orders)
+jerk_pork_pct = calc_pct(120, total_orders)
+coconut_shrimp_pct = calc_pct(95, total_orders)
+jerk_wings_pct = calc_pct(80, total_orders)
+caesar_salad_pct = calc_pct(45, total_orders)
+jerk_tofu_pct = calc_pct(60, total_orders)
+oxtail_pct = calc_pct(30, total_orders)
 
-# TODO Call print()
 print(
-    f"Jerk Pot: {jerk_pot_pct}%",
-    f"\nCoconut Shrimp: {coconut_shrimp_pct}%",
-    f"\nJerk Wings: {jerk_wings_pct}%",
-    f"\nCaesar Salad: {caesar_salad_pct}%",
-    f"\nJerk Tofu: {jerk_tofu_pct}%",
-    f"\nOxtail: {oxtail_pct}%",
+    jerk_pork_pct, coconut_shrimp_pct, jerk_wings_pct, caesar_salad_pct, jerk_tofu_pct, oxtail_pct
 )
 
 # PROBLEM 07
@@ -150,9 +124,7 @@ expected. I would recommend!
 total_chars = len(review)
 print(f"\n7.1 total characters: {total_chars}")
 
-dots = str.count(review, ".")
-exclamations = str.count(review, "!")
-sentence_count = dots + exclamations
+sentence_count = review.count(".") + review.count("!")
 print(f"\n7.2 sentence count: {sentence_count}")
 
 
